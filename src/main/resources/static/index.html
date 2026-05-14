@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autodoc Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <main class="shell">
+      <header class="hero">
+        <div class="badge">AI Challenge • Automated Code Docs</div>
+        <h1>Autodoc Studio</h1>
+        <p>
+          Generate API docs, method summaries, external call inventory, and service flow diagrams from a Spring Boot
+          microservice in minutes.
+        </p>
+      </header>
+
+      <section class="grid">
+        <form id="doc-form" class="card">
+          <h2>Start Analysis</h2>
+          <p class="muted">Use a GitHub URL or upload a ZIP. LLM summaries are optional.</p>
+
+          <label class="field">
+            <span>GitHub URL</span>
+            <input id="githubUrl" name="githubUrl" placeholder="https://github.com/org/repo" />
+          </label>
+
+          <div class="divider">or</div>
+
+          <label class="dropzone" for="archive">
+            <input id="archive" type="file" name="archive" accept=".zip" />
+            <div>
+              <strong>Upload ZIP</strong>
+              <span>Drag & drop or click to choose</span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Project Name</span>
+            <input id="projectName" name="projectName" placeholder="MyService" />
+          </label>
+
+          <div class="row">
+            <label class="checkbox">
+              <input id="includeLlm" type="checkbox" checked />
+              <span>LLM Summary</span>
+            </label>
+            <label class="checkbox">
+              <input id="includeDiagrams" type="checkbox" checked />
+              <span>Diagrams</span>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Email (optional)</span>
+            <input id="email" name="email" placeholder="you@example.com" />
+          </label>
+
+          <button type="submit">Generate Documentation</button>
+          <p id="form-error" class="error"></p>
+        </form>
+
+        <section class="card status">
+          <h2>Status</h2>
+          <div id="status-view" class="status-view">
+            <div class="status-empty">
+              <span>Waiting for a job...</span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="card guide">
+        <h2>What You Get</h2>
+        <ul>
+          <li>REST endpoint summary with controller mapping</li>
+          <li>Method descriptions and signatures</li>
+          <li>External call inventory (Kafka/REST/WebClient)</li>
+          <li>Mermaid/PlantUML service flow diagrams</li>
+          <li>Downloadable ZIP bundle</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

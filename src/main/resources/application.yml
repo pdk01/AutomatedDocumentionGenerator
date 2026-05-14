@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: autodoc
+  config:
+    import: optional:file:.env[.properties]
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+  cache:
+    type: caffeine
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:true}
+          starttls:
+            enable: ${SMTP_STARTTLS:true}
+
+autodoc:
+  workdir: ${AUTODOC_WORKDIR:${java.io.tmpdir}/autodoc}
+  maxRepoSizeMb: ${AUTODOC_MAX_REPO_SIZE_MB:500}
+  maxFiles: ${AUTODOC_MAX_FILES:5000}
+  chunk:
+    maxTokens: ${AUTODOC_CHUNK_MAX_TOKENS:1200}
+    overlapTokens: ${AUTODOC_CHUNK_OVERLAP_TOKENS:120}
+  llm:
+    endpoint: ${LLM_ENDPOINT_URL:}
+    apiKey: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:starcoder2}
+    provider: ${LLM_PROVIDER:generic}
+    maxTokens: ${LLM_MAX_TOKENS:800}
+    temperature: ${LLM_TEMPERATURE:0.2}
+  output:
+    includeMermaid: ${AUTODOC_INCLUDE_MERMAID:true}
+    includePlantUml: ${AUTODOC_INCLUDE_PLANTUML:false}
+  email:
+    enabled: ${AUTODOC_EMAIL_ENABLED:false}
+    from: ${AUTODOC_EMAIL_FROM:autodoc@localhost}
